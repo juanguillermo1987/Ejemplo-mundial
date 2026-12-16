@@ -38,4 +38,5 @@ npm test        # requiere Node 18+
 ## Notas
 
 - Los datos vienen de un repositorio comunitario y no se han contrastado con otra fuente.
+- Los horarios se muestran en la zona horaria detectada del navegador (`Intl`); la hora de la sede original aparece en el detalle del partido.
 - Las banderas se cargan desde `flagcdn.com`; sin conexión se ocultan.

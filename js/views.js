@@ -3,7 +3,7 @@
   'use strict';
 
   const { logic, teams, dom, bracket } = root.WC;
-  const { esc, flag, fmtDate, minute } = dom;
+  const { esc, flag, minute, when, userTimeZone, zoneLabel } = dom;
   const matches = root.WC_MATCHES;
   const byNum = {};
   matches.forEach((m) => { byNum[m.num] = m; });
@@ -20,7 +20,7 @@
       '<div class="match-card__row' + (win === t ? ' match-card__row--win' : '') + '">' +
       flag(t) + '<span>' + esc(teams.name(t)) + '</span><b>' + sc[i] + '</b></div>';
     return '<li><a class="match-card" href="#/match/' + m.num + '">' +
-      '<div class="match-card__meta">#' + m.num + ' · ' + esc(logic.roundName(m)) + ' · ' + esc(fmtDate(m.date)) + esc(extra) + '</div>' +
+      '<div class="match-card__meta">#' + m.num + ' · ' + esc(logic.roundName(m)) + ' · ' + esc(when(m)) + esc(extra) + '</div>' +
       row(m.team1, 0) + row(m.team2, 1) +
       '<div class="match-card__meta no-margin mt">📍 ' + esc(m.ground) + '</div></a></li>';
   }
@@ -54,7 +54,8 @@
       '<section class="card bracket-card" aria-labelledby="bracket-title"><h2 id="bracket-title">World Cup 2026</h2>' +
       '<p class="muted">Fase eliminatoria · toca una bandera para ver el partido</p>' + svg +
       '<p class="champion">🏆 Campeón: ' + flag(champion) + ' ' + esc(teams.name(champion)) + '</p></section>' +
-      '<section aria-labelledby="matches-title"><h2 id="matches-title">Partidos</h2>' + phaseChips('phase', ui.phase) + groups +
+      '<section aria-labelledby="matches-title"><h2 id="matches-title">Partidos</h2>' +
+      '<p class="muted">Horarios en tu zona: ' + esc(zoneLabel(userTimeZone())) + '</p>' + phaseChips('phase', ui.phase) + groups +
       '<ul class="match-list">' + matches.filter(logic.PHASES[ui.phase].test).map(matchCard).join('') + '</ul></section>';
   }
 
@@ -94,7 +95,8 @@
     const prev = n > 1 ? n - 1 : LAST, next = n < LAST ? n + 1 : 1;
     return '<h1 class="sr-only">' + esc(t1 + ' ' + sc[0] + '-' + sc[1] + ' ' + t2) + '</h1>' +
       '<section class="card hero" aria-label="Resultado">' +
-      '<p class="muted">#' + m.num + ' · ' + esc(logic.roundName(m)) + ' · ' + esc(fmtDate(m.date)) + ' · ' + esc(m.time) + '</p>' +
+      '<p class="muted">#' + m.num + ' · ' + esc(logic.roundName(m)) + '</p>' +
+      '<p class="muted"><strong>Tu hora:</strong> ' + esc(when(m)) + ' · ' + esc(zoneLabel(userTimeZone())) + ' · Hora de la sede: ' + esc(m.time) + '</p>' +
       '<div class="hero__teams"><div class="hero__team">' + flag(m.team1, true) + esc(t1) + '</div>' +
       '<div class="hero__score" aria-hidden="true">' + sc[0] + ' - ' + sc[1] + '</div>' +
       '<div class="hero__team">' + flag(m.team2, true) + esc(t2) + '</div></div>' +
