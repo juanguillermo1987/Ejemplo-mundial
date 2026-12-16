@@ -5,14 +5,19 @@
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
 
-  /** Bandera decorativa (el nombre del equipo va siempre al lado, por eso alt vacío). */
-  function flag(team, xl) {
+  const SIZES = { xl: 72, lg: 48 };
+
+  /**
+   * Bandera decorativa (el nombre del equipo va siempre al lado, por eso alt vacío).
+   * Con size 'xl' o 'lg' se envuelve en una "moneda" con anillos orbitales giratorios.
+   */
+  function flag(team, size) {
     const url = root.WC.teams.flagUrl(team);
-    const size = xl ? 64 : 26;
-    const cls = 'flag' + (xl ? ' flag--xl' : '');
-    if (!url) return '<span class="' + cls + '" aria-hidden="true"></span>';
-    return '<img class="' + cls + '" src="' + esc(url) + '" alt="" width="' + size + '" height="' + size +
-      '" loading="lazy" decoding="async">';
+    const px = SIZES[size] || 26;
+    const img = url
+      ? '<img class="flag" src="' + esc(url) + '" alt="" width="' + px + '" height="' + px + '" loading="lazy" decoding="async">'
+      : '<span class="flag" aria-hidden="true"></span>';
+    return SIZES[size] ? '<span class="coin coin--' + size + '">' + img + '</span>' : img;
   }
 
   const fmtDate = (iso) =>

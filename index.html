@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Resultados, bracket y detalle de los partidos del Mundial 2026, y una polla para apostar con tus amigos.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05090c">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://flagcdn.com data:; base-uri 'none'; form-action 'none'">
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://flagcdn.com data:; base-uri 'none'; form-action 'none'">
   <title>Mundial 2026 · Resultados y Polla</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,7 +18,7 @@
 
   <header class="site-header">
     <div class="site-header__bar">
-      <div class="logo"><span aria-hidden="true">⚽</span> Mundial 2026</div>
+      <div class="logo"><span class="mark" aria-hidden="true">⚽</span> Mundial 2026 <span class="logo__tag">Resultados · Polla</span></div>
       <nav class="main-nav" aria-label="Principal">
         <a href="#/" data-route="results">Resultados</a>
         <a href="#/match/104" data-route="match">Partido</a>
