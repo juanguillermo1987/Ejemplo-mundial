@@ -49,23 +49,15 @@
   /** Devuelve { svg, champion } listo para insertar en la página. */
   function render(matches) {
     const root_ = buildTree(matches);
-    let lines = '', light = '', flags = '', id = 0;
+    let lines = '', flags = '', id = 0;
 
     (function draw(node) {
       const r = NODE_R[node.depth];
-      const winTeam = logic.winner(node.m);
       node.kids.forEach((k) => {
         const rk = k.leaf ? LEAF_R : NODE_R[k.depth];
         const a = point(rk, k.angle), b = point(r, k.angle);
-        // El camino del ganador se resalta y lleva una luz animada.
-        const advances = (k.leaf ? k.leaf : logic.winner(k.m)) === winTeam;
-        const cls = advances ? ' class="win"' : '';
-        const seg = (d) => {
-          lines += '<path' + cls + ' d="' + d + '"/>';
-          if (advances) light += '<path pathLength="100" d="' + d + '"/>';
-        };
-        seg('M' + f(a[0]) + ',' + f(a[1]) + ' L' + f(b[0]) + ',' + f(b[1]));
-        if (r > 0) seg(arcPath(r, k.angle, node.angle));
+        lines += '<path d="M' + f(a[0]) + ',' + f(a[1]) + ' L' + f(b[0]) + ',' + f(b[1]) + '"/>';
+        if (r > 0) lines += '<path d="' + arcPath(r, k.angle, node.angle) + '"/>';
         if (k.leaf) {
           flags += flagLink('c' + id++, k.leaf, LEAF_R, k.angle, LEAF_SIZE, node.m,
             teams.name(k.leaf) + ', ' + logic.roundName(node.m));
@@ -84,13 +76,10 @@
     const svg =
       '<svg class="bracket" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" role="group" ' +
       'aria-label="Cuadro de eliminatorias. Cada bandera enlaza al partido.">' +
-      '<g class="bracket__lines">' + lines + '</g><g class="bracket__light" aria-hidden="true">' + light + '</g>' +
-      '<g aria-hidden="true"><circle class="halo" cx="' + CX + '" cy="' + CY + '" r="30"/>' +
-      '<circle class="orbit orbit--a" cx="' + CX + '" cy="' + CY + '" r="44"/>' +
-      '<circle class="orbit orbit--b" cx="' + CX + '" cy="' + CY + '" r="58"/></g>' + flags +
+      '<g class="bracket__lines">' + lines + '</g>' + flags +
       '<a href="#/match/' + root_.m.num + '" aria-label="Final">' +
-      '<circle class="bracket__center" cx="' + CX + '" cy="' + CY + '" r="30"/>' +
-      '<text x="' + CX + '" y="' + (CY + 12) + '" font-size="32" text-anchor="middle">🏆</text></a></svg>';
+      '<circle class="bracket__center" cx="' + CX + '" cy="' + CY + '" r="26"/>' +
+      '<text x="' + CX + '" y="' + (CY + 12) + '" font-size="34" text-anchor="middle">🏆</text></a></svg>';
 
     return { svg, champion };
   }

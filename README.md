@@ -17,8 +17,7 @@ Las ligas se guardan en `localStorage`; se comparten con el código de exportar/
 
 ```
 index.html          Página única (HTML semántico, CSP, sin scripts inline)
-css/styles.css      Estilos (tema oscuro con acento menta, componentes, animaciones)
-fonts/              Inter y IBM Plex Mono (licencia OFL), alojadas localmente
+css/styles.css      Estilos (tokens, componentes, utilidades)
 data/matches.js     Datos de los 104 partidos (openfootball/worldcup.json)
 js/teams.js         Nombres en español y códigos de bandera
 js/logic.js         Lógica pura: ganador, puntos, posiciones, leaderboard
@@ -40,5 +39,4 @@ npm test        # requiere Node 18+
 
 - Los datos vienen de un repositorio comunitario y no se han contrastado con otra fuente.
 - Los horarios se muestran en la zona horaria detectada del navegador (`Intl`); la hora de la sede original aparece en el detalle del partido.
-- Las animaciones (anillos giratorios, luz sobre el bracket, entrada de secciones) se desactivan con `prefers-reduced-motion`.
 - Las banderas se cargan desde `flagcdn.com`; sin conexión se ocultan.
