@@ -1,363 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mundial 2026 · Resultados y Polla</title>
-<style>
-  :root{--bg:#f1ece0;--card:#faf7ef;--ink:#1b1b1b;--mute:#7a7467;--line:#d9d2c0;--accent:#1f6f4a;--gold:#c8962b;--bad:#b3402e}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-  .bar{max-width:1000px;margin:auto;padding:10px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .logo{font-weight:800;font-size:18px;margin-right:auto;font-family:Georgia,serif}
-  nav a{padding:7px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
-  nav a.on{background:var(--ink);color:#fff}
-  main{max-width:1000px;margin:auto;padding:18px 16px 60px}
-  h1,h2,h3{font-family:Georgia,serif;margin:0 0 8px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
-  .muted{color:var(--mute);font-size:13px}
-  .flag{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;border:1px solid #0002;background:#ddd}
-  .flag.xl{width:64px;height:64px}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-  .chip{border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
-  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-  .m{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .m:hover{border-color:var(--ink)}
-  .m .row{display:flex;align-items:center;gap:8px;padding:2px 0}
-  .m .row b{margin-left:auto;font-size:17px}
-  .m .row.w span{font-weight:700}
-  .m .meta{font-size:12px;color:var(--mute);margin-bottom:4px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th,td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line)}
-  th:first-child,td:first-child{text-align:left}
-  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-  .groups .card{margin:0;padding:12px}
-  .bracketwrap{text-align:center}
-  #bracket{width:100%;max-width:820px;height:auto}
-  #bracket .node{cursor:pointer}
-  #bracket .node:hover circle.ring{stroke:var(--gold);stroke-width:3}
-  .champ{font-size:18px;font-weight:700}
-  .hero{text-align:center}
-  .hero .teams{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
-  .hero .team{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-width:110px}
-  .hero .score{font-size:48px;font-weight:800;font-family:Georgia,serif}
-  .goals{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:10px}
-  .goals .l{text-align:right}.goals div{padding:3px 0}
-  .min{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}
-  button,.btn{font:inherit;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer}
-  button.ghost{background:transparent;color:var(--ink)}
-  button.danger{background:var(--bad);border-color:var(--bad)}
-  input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
-  input.sc{width:46px;text-align:center;padding:5px}
-  .flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .rank{font-weight:800;width:28px}
-  .pts{font-weight:800;font-size:16px}
-  .pred{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .pred .t{flex:1;min-width:200px}
-  .ok3{color:var(--accent);font-weight:800}.ok1{color:var(--gold);font-weight:800}.ok0{color:var(--mute)}
-  textarea{width:100%;font:12px monospace;min-height:70px}
-  .nav2{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,calc((100% - 968px)/2))}
-  .nav2 a{font-weight:600;text-decoration:none}
-  a{color:var(--accent)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados, bracket y detalle de los partidos del Mundial 2026, y una polla para apostar con tus amigos.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://flagcdn.com data:; base-uri 'none'; form-action 'none'">
+  <title>Mundial 2026 · Resultados y Polla</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header><div class="bar">
-  <div class="logo">⚽ Mundial 2026</div>
-  <nav>
-    <a href="#/" id="n1">Resultados</a>
-    <a href="#/match/104" id="n2">Partido</a>
-    <a href="#/polla" id="n3">Leaderboards</a>
-  </nav>
-</div></header>
-<main id="app"></main>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
 
-<script src="data.js"></script>
-<script>
-/* ---------- Datos ---------- */
-const TEAMS = {
- "Algeria":["Argelia","dz"],"Argentina":["Argentina","ar"],"Australia":["Australia","au"],"Austria":["Austria","at"],
- "Belgium":["Bélgica","be"],"Bosnia & Herzegovina":["Bosnia y Herz.","ba"],"Brazil":["Brasil","br"],"Canada":["Canadá","ca"],
- "Cape Verde":["Cabo Verde","cv"],"Colombia":["Colombia","co"],"Croatia":["Croacia","hr"],"CURACAO":["Curazao","cw"],
- "Czech Republic":["Chequia","cz"],"DR Congo":["RD Congo","cd"],"Ecuador":["Ecuador","ec"],"Egypt":["Egipto","eg"],
- "England":["Inglaterra","gb-eng"],"France":["Francia","fr"],"Germany":["Alemania","de"],"Ghana":["Ghana","gh"],
- "Haiti":["Haití","ht"],"Iran":["Irán","ir"],"Iraq":["Irak","iq"],"Ivory Coast":["Costa de Marfil","ci"],"Japan":["Japón","jp"],
- "Jordan":["Jordania","jo"],"Mexico":["México","mx"],"Morocco":["Marruecos","ma"],"Netherlands":["Países Bajos","nl"],
- "New Zealand":["Nueva Zelanda","nz"],"Norway":["Noruega","no"],"Panama":["Panamá","pa"],"Paraguay":["Paraguay","py"],
- "Portugal":["Portugal","pt"],"Qatar":["Catar","qa"],"Saudi Arabia":["Arabia Saudita","sa"],"Scotland":["Escocia","gb-sct"],
- "Senegal":["Senegal","sn"],"South Africa":["Sudáfrica","za"],"South Korea":["Corea del Sur","kr"],"Spain":["España","es"],
- "Sweden":["Suecia","se"],"Switzerland":["Suiza","ch"],"Tunisia":["Túnez","tn"],"Turkey":["Turquía","tr"],
- "USA":["Estados Unidos","us"],"Uruguay":["Uruguay","uy"],"Uzbekistan":["Uzbekistán","uz"]
-};
-const tinfo = n => TEAMS[n] || (n.startsWith("Cura") ? TEAMS.CURACAO : [n,"un"]);
-const tname = n => tinfo(n)[0];
-const flagUrl = n => `https://flagcdn.com/w80/${tinfo(n)[1]}.png`;
-const flag = (n,cls="") => `<img class="flag ${cls}" src="${flagUrl(n)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+  <header class="site-header">
+    <div class="site-header__bar">
+      <div class="logo"><span aria-hidden="true">⚽</span> Mundial 2026</div>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#/" data-route="results">Resultados</a>
+        <a href="#/match/104" data-route="match">Partido</a>
+        <a href="#/polla" data-route="polla">Leaderboards</a>
+      </nav>
+    </div>
+  </header>
 
-const PHASES = [
- ["Grupos", m=>!!m.group],
- ["Dieciseisavos", m=>m.round==="Round of 32"],
- ["Octavos", m=>m.round==="Round of 16"],
- ["Cuartos", m=>m.round==="Quarter-final"],
- ["Semifinales", m=>m.round==="Semi-final"],
- ["3er puesto y Final", m=>m.round==="Match for third place"||m.round==="Final"]
-];
-const ROUND_ES = {"Round of 32":"Dieciseisavos","Round of 16":"Octavos","Quarter-final":"Cuartos","Semi-final":"Semifinal","Match for third place":"Tercer puesto","Final":"Final"};
-const roundName = m => m.group ? m.group.replace("Group","Grupo") : ROUND_ES[m.round];
-const M = {}; WC_DATA.forEach(m=>M[m.num]=m);
+  <main id="app" tabindex="-1">
+    <noscript><p class="card">Esta página necesita JavaScript para mostrar los partidos.</p></noscript>
+  </main>
 
-const ft = m => m.score && m.score.ft;
-const winner = m => {
-  const s=m.score; if(!s) return null;
-  const r = s.p||s.et||s.ft; if(!r) return null;
-  return r[0]>r[1]?m.team1 : r[1]>r[0]?m.team2 : null;
-};
-const finalScore = m => (m.score.et||m.score.ft);
-const fmtDate = d => new Date(d+"T12:00:00").toLocaleDateString("es",{weekday:"short",day:"numeric",month:"short"});
-const minStr = g => g.minute + (g.offset?"+"+g.offset:"") + "'";
-
-/* ---------- Estado (ligas) ---------- */
-const KEY="wc26_polla";
-let S = JSON.parse(localStorage.getItem(KEY)||'{"leagues":[],"active":null}');
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
-const uid = () => Math.random().toString(36).slice(2,9);
-const league = () => S.leagues.find(l=>l.id===S.active) || null;
-
-function points(pred, m){
-  if(!pred || !ft(m)) return null;
-  const [a,b]=ft(m);
-  if(pred[0]===a && pred[1]===b) return 3;
-  return Math.sign(pred[0]-pred[1])===Math.sign(a-b) ? 1 : 0;
-}
-function board(l){
-  return l.players.map(p=>{
-    let pts=0,exact=0,win=0;
-    for(const m of WC_DATA){
-      const pr=(l.preds[p.id]||{})[m.num]; const x=points(pr,m);
-      if(x===3){pts+=3;exact++} else if(x===1){pts+=1;win++}
-    }
-    return {...p,pts,exact,win};
-  }).sort((a,b)=>b.pts-a.pts||b.exact-a.exact||a.name.localeCompare(b.name));
-}
-
-/* ---------- Vista 1: resultados + bracket ---------- */
-let phaseSel = 0;
-
-function standings(g){
-  const t={};
-  WC_DATA.filter(m=>m.group===g).forEach(m=>{
-    [m.team1,m.team2].forEach(n=>t[n]=t[n]||{n,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0});
-    const [a,b]=ft(m);
-    const A=t[m.team1],B=t[m.team2];
-    A.pj++;B.pj++;A.gf+=a;A.gc+=b;B.gf+=b;B.gc+=a;
-    if(a>b){A.g++;B.p++;A.pts+=3}else if(b>a){B.g++;A.p++;B.pts+=3}else{A.e++;B.e++;A.pts++;B.pts++}
-  });
-  return Object.values(t).sort((x,y)=>y.pts-x.pts||(y.gf-y.gc)-(x.gf-x.gc)||y.gf-x.gf);
-}
-
-function matchCard(m){
-  const w=winner(m), s=m.score, f=ft(m);
-  const extra = s.p?` · pen ${s.p[0]}-${s.p[1]}`: s.et?" · prórroga":"";
-  const row=(t,i)=>`<div class="row ${w===t?'w':''}">${flag(t)}<span>${tname(t)}</span><b>${finalScore(m)[i]}</b></div>`;
-  return `<a class="m" href="#/match/${m.num}"><div class="meta">#${m.num} · ${roundName(m)} · ${fmtDate(m.date)}${extra}</div>${row(m.team1,0)}${row(m.team2,1)}<div class="meta" style="margin:4px 0 0">📍 ${m.ground}</div></a>`;
-}
-
-/* Bracket radial */
-function buildBracket(){
-  const fin=M[104];
-  const kids=m=>{
-    if(m.round==="Round of 32") return null;
-    const prevRound={"Round of 16":"Round of 32","Quarter-final":"Round of 16","Semi-final":"Quarter-final","Final":"Semi-final"}[m.round];
-    return [m.team1,m.team2].map(t=>WC_DATA.find(x=>x.round===prevRound&&winner(x)===t));
-  };
-  const R={4:0,3:100,2:178,1:255,0:330}; // radios por profundidad
-  const depth={"Final":0,"Semi-final":1,"Quarter-final":2,"Round of 16":3,"Round of 32":4};
-  const LEAF=392, CX=450, CY=450;
-  let slot=0; const nodes=[], links=[], leaves=[];
-  const ang=i=>-Math.PI/2+(i+0.5)*2*Math.PI/32;
-  const pt=(r,a)=>[CX+r*Math.cos(a),CY+r*Math.sin(a)];
-  function walk(m){
-    const d=depth[m.round];
-    const r = d===0?0:[0,100,178,255,330][d];
-    const ks=kids(m);
-    let node;
-    if(!ks){
-      const a1=ang(slot++),a2=ang(slot++);
-      node={m,r,a:(a1+a2)/2,ch:[{leaf:m.team1,a:a1,r:LEAF},{leaf:m.team2,a:a2,r:LEAF}]};
-    } else {
-      const c=ks.map(walk);
-      node={m,r,a:(c[0].a+c[1].a)/2,ch:c};
-    }
-    nodes.push(node); return node;
-  }
-  const root=walk(fin);
-  let paths="";
-  const arc=(r,a1,a2)=>{const[p1,p2]=[pt(r,a1),pt(r,a2)];return `M${p1[0]},${p1[1]} A${r},${r} 0 0 ${a2>a1?1:0} ${p2[0]},${p2[1]}`};
-  nodes.forEach(n=>{
-    n.ch.forEach(c=>{
-      const rc=c.leaf?c.r:c.r;
-      const p1=pt(rc,c.a),p2=pt(n.r,c.a);
-      paths+=`<path d="M${p1[0]},${p1[1]} L${p2[0]},${p2[1]}"/>`;
-      if(n.r>0) paths+=`<path d="${arc(n.r,c.a,n.a)}"/>`;
-    });
-    if(n.r===0){ /* final: líneas hasta el centro */ }
-  });
-  let flags="";
-  const circ=(name,r,a,size,num,title)=>{
-    const [x,y]=pt(r,a), id="c"+Math.round(x)+"_"+Math.round(y);
-    return `<g class="node" onclick="location.hash='#/match/${num}'"><title>${title}</title>
-      <clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${size}"/></clipPath>
-      <image href="${flagUrl(name)}" x="${x-size}" y="${y-size}" width="${size*2}" height="${size*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
-      <circle class="ring" cx="${x}" cy="${y}" r="${size}" fill="none" stroke="#fff" stroke-width="2.5"/></g>`;
-  };
-  nodes.forEach(n=>{
-    const m=n.m, w=winner(m);
-    n.ch.forEach(c=>{ if(c.leaf) flags+=circ(c.leaf,c.r,c.a,24,m.num,`${tname(c.leaf)} (#${m.num})`); });
-    if(n.r>0){
-      const sz={330:21,255:25,178:28,100:30}[n.r];
-      flags+=circ(w,n.r,n.a,sz,m.num,`${tname(m.team1)} ${finalScore(m)[0]}-${finalScore(m)[1]} ${tname(m.team2)}`);
-    }
-  });
-  const champ=winner(fin);
-  const svg=`<svg id="bracket" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
-   <g fill="none" stroke="#2b2b2b" stroke-width="1.4">${paths}</g>${flags}
-   <g class="node" onclick="location.hash='#/match/104'"><circle cx="450" cy="450" r="26" fill="${'#f1ece0'}"/><text x="450" y="462" font-size="34" text-anchor="middle">🏆</text><title>Final #104</title></g></svg>`;
-  return {svg,champ};
-}
-
-function viewResults(){
-  const {svg,champ}=buildBracket();
-  const sel=PHASES[phaseSel][1];
-  const list=WC_DATA.filter(sel);
-  let groups="";
-  if(phaseSel===0){
-    const gs=[...new Set(WC_DATA.filter(m=>m.group).map(m=>m.group))].sort();
-    groups=`<div class="groups" style="margin-bottom:16px">`+gs.map(g=>`<div class="card"><h3>${g.replace("Group","Grupo")}</h3><table><tr><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr>${
-      standings(g).map((t,i)=>`<tr style="${i<2?'font-weight:700':''}"><td>${flag(t.n)} ${tname(t.n)}</td><td>${t.pj}</td><td>${t.gf-t.gc>0?'+':''}${t.gf-t.gc}</td><td>${t.pts}</td></tr>`).join("")}</table></div>`).join("")+`</div>`;
-  }
-  return `<div class="card bracketwrap">
-    <h1>World Cup 2026</h1><div class="muted">Fase eliminatoria · toca una bandera para ver el partido</div>
-    ${svg}
-    <div class="champ">🏆 Campeón: ${flag(champ)} ${tname(champ)}</div></div>
-    <h2>Partidos</h2>
-    <div class="chips">${PHASES.map((p,i)=>`<span class="chip ${i===phaseSel?'on':''}" onclick="phaseSel=${i};render()">${p[0]}</span>`).join("")}</div>
-    ${groups}<div class="mlist">${list.map(matchCard).join("")}</div>`;
-}
-
-/* ---------- Vista 2: detalle ---------- */
-function viewMatch(n){
-  const m=M[n]; if(!m) return `<div class="card">Partido no encontrado.</div>`;
-  const s=m.score, w=winner(m);
-  const sc=finalScore(m);
-  const lines=[];
-  if(s.ht) lines.push(`Descanso: ${s.ht[0]}-${s.ht[1]}`);
-  if(s.et) lines.push(`Tras 90': ${s.ft[0]}-${s.ft[1]} · prórroga: ${s.et[0]}-${s.et[1]}`);
-  if(s.p) lines.push(`Penales: ${s.p[0]}-${s.p[1]}`);
-  const g=(arr,cls)=>arr.map(x=>`<div class="${cls}">${cls==='l'?`${x.name}${x.penalty?' (p)':''}${x.owngoal?' (a.g.)':''} <span class="min">${minStr(x)}</span>`:`<span class="min">${minStr(x)}</span> ${x.name}${x.penalty?' (p)':''}${x.owngoal?' (a.g.)':''}`}</div>`).join("")||`<div class="muted ${cls}">—</div>`;
-  const l=league();
-  let preds="";
-  if(l){
-    preds=`<div class="card"><h3>Predicciones · ${l.name}</h3>`+(l.players.length?l.players.map(p=>{
-      const pr=(l.preds[p.id]||{})[m.num]; const x=points(pr,m);
-      return `<div class="pred"><span class="t">${p.name}</span><span>${pr?pr[0]+' - '+pr[1]:'<span class="muted">sin apuesta</span>'}</span><span class="ok${x??0}">${x===null?'':'+'+x}</span></div>`;
-    }).join(""):`<div class="muted">La liga no tiene jugadores.</div>`)+`</div>`;
-  } else preds=`<div class="card muted">Crea una liga en <a href="#/polla">Leaderboards</a> para apostar con tus amigos.</div>`;
-  return `<div class="card hero">
-   <div class="muted">#${m.num} · ${roundName(m)} · ${fmtDate(m.date)} · ${m.time}</div>
-   <div class="teams">
-     <div class="team">${flag(m.team1,'xl')}${tname(m.team1)}</div>
-     <div class="score">${sc[0]} - ${sc[1]}</div>
-     <div class="team">${flag(m.team2,'xl')}${tname(m.team2)}</div>
-   </div>
-   ${w?`<div style="margin-top:6px"><b>Ganador: ${tname(w)}</b></div>`:`<div style="margin-top:6px"><b>Empate</b></div>`}
-   <div class="muted">${lines.join(" · ")}</div>
-   <div style="margin-top:8px">📍 ${m.ground}</div>
-  </div>
-  <div class="card"><h3>Goles</h3><div class="goals"><div>${g(m.goals1||[],'l')}</div><div>${g(m.goals2||[],'r')}</div></div>
-   ${(m.goals1||[]).length+(m.goals2||[]).length===0?'<div class="muted" style="text-align:center">Sin goles</div>':''}</div>
-  ${preds}
-  <div class="nav2"><a href="#/match/${n>1?n-1:104}" title="Flecha izquierda">← Anterior</a><a href="#/" title="Esc">Ver todos</a><a href="#/match/${n<104?n+1:1}" title="Flecha derecha">Siguiente →</a></div>`;
-}
-
-/* ---------- Vista 3: leaderboards ---------- */
-let editPlayer=null, editPhase=0;
-function viewPolla(){
-  const l=league();
-  let h=`<h1>Leaderboards</h1>
-  <div class="card"><div class="flex">
-    <select onchange="S.active=this.value||null;save();render()"><option value="">— Elige una liga —</option>${S.leagues.map(x=>`<option value="${x.id}" ${x.id===S.active?'selected':''}>${x.name}</option>`).join("")}</select>
-    <input id="newL" placeholder="Nombre de nueva liga"><button onclick="newLeague()">Crear liga</button>
-  </div>
-  <p class="muted" style="margin-bottom:0">Puntos: <b>1</b> por acertar el ganador (o empate), <b>3</b> por acertar el marcador exacto (no se suman). Se compara contra el marcador a los 90 minutos.</p></div>`;
-  if(!l) return h+`<div class="card muted">Crea o selecciona una liga para empezar.</div>${importBox()}`;
-  const b=board(l);
-  h+=`<div class="card"><h2>🏅 ${l.name}</h2>`+(b.length?`<table><tr><th>#</th><th>Jugador</th><th>Exactos (3)</th><th>Ganador (1)</th><th>Pts</th></tr>${
-    b.map((p,i)=>`<tr><td class="rank">${i===0&&p.pts>0?'🥇':i===1&&p.pts>0?'🥈':i===2&&p.pts>0?'🥉':i+1}</td><td>${p.name}</td><td>${p.exact}</td><td>${p.win}</td><td class="pts">${p.pts}</td></tr>`).join("")}</table>`:`<div class="muted">Aún no hay jugadores.</div>`)+`</div>`;
-  h+=`<div class="card"><h3>Jugadores</h3><div class="flex">${l.players.map(p=>`<span class="chip">${p.name} <a href="#" onclick="delPlayer('${p.id}');return false" style="color:var(--bad)">✕</a></span>`).join("")}
-    <input id="newP" placeholder="Nombre del amigo" onkeydown="if(event.key==='Enter')addPlayer()"><button onclick="addPlayer()">Añadir</button></div></div>`;
-  if(l.players.length){
-    if(!l.players.find(p=>p.id===editPlayer)) editPlayer=l.players[0].id;
-    const list=WC_DATA.filter(PHASES[editPhase][1]);
-    const pr=l.preds[editPlayer]||{};
-    h+=`<div class="card"><h3>Apuestas</h3><div class="flex">
-      <select onchange="editPlayer=this.value;render()">${l.players.map(p=>`<option value="${p.id}" ${p.id===editPlayer?'selected':''}>${p.name}</option>`).join("")}</select>
-      <button class="ghost" onclick="randomFill()">🎲 Rellenar al azar (demo)</button></div>
-      <div class="chips">${PHASES.map((p,i)=>`<span class="chip ${i===editPhase?'on':''}" onclick="editPhase=${i};render()">${p[0]}</span>`).join("")}</div>
-      ${list.map(m=>{const v=pr[m.num],x=points(v,m);return `<div class="pred"><span class="t">${flag(m.team1)} ${tname(m.team1)} <span class="muted">vs</span> ${flag(m.team2)} ${tname(m.team2)}<br><a class="muted" href="#/match/${m.num}">#${m.num} · real ${ft(m)[0]}-${ft(m)[1]}</a></span>
-        <input class="sc" type="number" min="0" value="${v?v[0]:''}" onchange="setPred(${m.num},0,this.value)">
-        <input class="sc" type="number" min="0" value="${v?v[1]:''}" onchange="setPred(${m.num},1,this.value)">
-        <span class="ok${x??0}" style="width:30px">${x===null?'':'+'+x}</span></div>`}).join("")}</div>`;
-  }
-  h+=`<div class="card"><h3>Compartir / respaldo</h3><p class="muted">Tus datos viven en este navegador. Copia el código para pasárselo a un amigo o guardarlo.</p>
-    <textarea id="exp" readonly>${btoa(unescape(encodeURIComponent(JSON.stringify(l))))}</textarea>
-    <div class="flex" style="margin-top:8px"><button class="danger" onclick="delLeague()">Eliminar liga</button></div></div>${importBox()}`;
-  return h;
-}
-const importBox=()=>`<div class="card"><h3>Importar liga</h3><textarea id="imp" placeholder="Pega aquí el código de una liga"></textarea><div style="margin-top:8px"><button onclick="importLeague()">Importar</button></div></div>`;
-
-function newLeague(){const v=document.getElementById("newL").value.trim();if(!v)return;const l={id:uid(),name:v,players:[],preds:{}};S.leagues.push(l);S.active=l.id;save();render()}
-function delLeague(){if(!confirm("¿Eliminar esta liga?"))return;S.leagues=S.leagues.filter(x=>x.id!==S.active);S.active=S.leagues[0]?.id||null;save();render()}
-function addPlayer(){const v=document.getElementById("newP").value.trim();if(!v)return;const p={id:uid(),name:v};league().players.push(p);editPlayer=p.id;save();render()}
-function delPlayer(id){const l=league();l.players=l.players.filter(p=>p.id!==id);delete l.preds[id];save();render()}
-function setPred(num,i,val){
-  const l=league();const pr=(l.preds[editPlayer]=l.preds[editPlayer]||{});
-  const cur=pr[num]||[null,null]; cur[i]=val===""?null:Math.max(0,parseInt(val));
-  if(cur[0]===null&&cur[1]===null) delete pr[num]; else pr[num]=cur;
-  if(pr[num]&&(pr[num][0]===null||pr[num][1]===null)){save();return} // espera al otro campo
-  save();render();
-}
-function randomFill(){const l=league();const pr=(l.preds[editPlayer]={});WC_DATA.forEach(m=>{pr[m.num]=[Math.floor(Math.random()*4),Math.floor(Math.random()*3)]});save();render()}
-function importLeague(){
-  try{const l=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("imp").value.trim()))));
-    if(!l.name||!l.players||!l.preds) throw 0; l.id=uid(); S.leagues.push(l);S.active=l.id;save();render();
-  }catch(e){alert("Código inválido")}
-}
-
-/* ---------- Router ---------- */
-function render(){
-  const h=location.hash||"#/";
-  const app=document.getElementById("app");
-  let on="n1";
-  if(h.startsWith("#/match/")){on="n2";app.innerHTML=viewMatch(+h.split("/")[2]);}
-  else if(h.startsWith("#/polla")){on="n3";const y=scrollY;app.innerHTML=viewPolla();scrollTo(0,y);}
-  else {app.innerHTML=viewResults();}
-  ["n1","n2","n3"].forEach(i=>document.getElementById(i).classList.toggle("on",i===on));
-}
-addEventListener("keydown",e=>{
-  const h=location.hash;
-  if(!h.startsWith("#/match/")||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
-  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
-  const n=+h.split("/")[2];
-  if(e.key==="ArrowLeft") location.hash="#/match/"+(n>1?n-1:104);
-  else if(e.key==="ArrowRight") location.hash="#/match/"+(n<104?n+1:1);
-  else if(e.key==="Escape") location.hash="#/";
-  else return;
-  e.preventDefault();
-});
-addEventListener("hashchange",()=>{render();scrollTo(0,0)});
-render();
-</script>
+  <script src="data/matches.js" defer></script>
+  <script src="js/teams.js" defer></script>
+  <script src="js/logic.js" defer></script>
+  <script src="js/dom.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/bracket.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

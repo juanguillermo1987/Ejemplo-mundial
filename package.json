@@ -1,0 +1,11 @@
+{
+  "name": "mundial-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resultados, bracket y polla del Mundial 2026 (sitio estático, sin dependencias).",
+  "scripts": {
+    "test": "node --test",
+    "start": "node -e \"console.log('Abre index.html en el navegador, o sirve la carpeta con: npx serve .')\""
+  },
+  "engines": { "node": ">=18" }
+}
