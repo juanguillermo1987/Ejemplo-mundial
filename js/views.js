@@ -51,10 +51,12 @@
       groups = '<div class="groups">' + names.map(groupTable).join('') + '</div>';
     }
     return '<h1 class="sr-only">Resultados del Mundial 2026</h1>' +
-      '<section class="card bracket-card" aria-labelledby="bracket-title"><h2 id="bracket-title">World Cup 2026</h2>' +
-      '<p class="muted">Fase eliminatoria · toca una bandera para ver el partido</p>' + svg +
-      '<p class="champion">🏆 Campeón: ' + flag(champion) + ' ' + esc(teams.name(champion)) + '</p></section>' +
-      '<section aria-labelledby="matches-title"><h2 id="matches-title">Partidos</h2>' +
+      '<section class="card card--rail bracket-card" aria-labelledby="bracket-title">' +
+      '<p class="eyebrow">Fase eliminatoria</p><h2 id="bracket-title">World Cup <span class="accent">2026</span></h2>' +
+      '<p class="muted">Toca una bandera para ver el partido</p>' + svg +
+      '<p class="champion"><span class="eyebrow no-margin">🏆 Campeón</span>' + flag(champion, 'lg') +
+      '<span class="accent">' + esc(teams.name(champion)) + '</span></p></section>' +
+      '<section aria-labelledby="matches-title"><h2 id="matches-title">Todos los <span class="accent">partidos</span></h2>' +
       '<p class="muted">Horarios en tu zona: ' + esc(zoneLabel(userTimeZone())) + '</p>' + phaseChips('phase', ui.phase) + groups +
       '<ul class="match-list">' + matches.filter(logic.PHASES[ui.phase].test).map(matchCard).join('') + '</ul></section>';
   }
@@ -94,12 +96,12 @@
 
     const prev = n > 1 ? n - 1 : LAST, next = n < LAST ? n + 1 : 1;
     return '<h1 class="sr-only">' + esc(t1 + ' ' + sc[0] + '-' + sc[1] + ' ' + t2) + '</h1>' +
-      '<section class="card hero" aria-label="Resultado">' +
+      '<section class="card card--rail hero" aria-label="Resultado">' +
       '<p class="muted">#' + m.num + ' · ' + esc(logic.roundName(m)) + '</p>' +
       '<p class="muted"><strong>Tu hora:</strong> ' + esc(when(m)) + ' · ' + esc(zoneLabel(userTimeZone())) + ' · Hora de la sede: ' + esc(m.time) + '</p>' +
-      '<div class="hero__teams"><div class="hero__team">' + flag(m.team1, true) + esc(t1) + '</div>' +
+      '<div class="hero__teams"><div class="hero__team">' + flag(m.team1, 'xl') + esc(t1) + '</div>' +
       '<div class="hero__score" aria-hidden="true">' + sc[0] + ' - ' + sc[1] + '</div>' +
-      '<div class="hero__team">' + flag(m.team2, true) + esc(t2) + '</div></div>' +
+      '<div class="hero__team">' + flag(m.team2, 'xl') + esc(t2) + '</div></div>' +
       '<p class="mt"><strong>' + (win ? 'Ganador: ' + esc(teams.name(win)) : 'Empate') + '</strong></p>' +
       '<p class="muted">' + esc(notes.join(' · ')) + '</p><p class="no-margin">📍 ' + esc(m.ground) + '</p></section>' +
       '<section class="card" aria-labelledby="goals-title"><h2 id="goals-title">Goles</h2>' +
@@ -116,10 +118,10 @@
   function boardTable(league) {
     const rows = logic.board(league, matches);
     if (!rows.length) return '<p class="muted">Aún no hay jugadores.</p>';
-    const medal = (p, i) => (p.pts > 0 && i < 3 ? ['🥇', '🥈', '🥉'][i] : String(i + 1));
+    const medal = (p, i) => '<span class="rank-node' + (p.pts > 0 && i < 3 ? ' rank-node--' + (i + 1) : '') + '">' + (i + 1) + '</span>';
     return '<table><caption class="sr-only">Tabla de posiciones de ' + esc(league.name) + '</caption>' +
       '<thead><tr><th scope="col">#</th><th scope="col">Jugador</th><th scope="col">Exactos (3)</th><th scope="col">Ganador (1)</th><th scope="col">Pts</th></tr></thead><tbody>' +
-      rows.map((p, i) => '<tr><td class="rank">' + medal(p, i) + '</td><td>' + esc(p.name) + '</td><td>' + p.exact +
+      rows.map((p, i) => '<tr><td>' + medal(p, i) + '</td><td>' + esc(p.name) + '</td><td>' + p.exact +
         '</td><td>' + p.win + '</td><td class="points">' + p.pts + '</td></tr>').join('') + '</tbody></table>';
   }
 
@@ -143,7 +145,7 @@
 
   function polla(ui, store) {
     const league = store.leagues.find((l) => l.id === store.active) || null;
-    let h = '<h1>Leaderboards</h1>' +
+    let h = '<p class="eyebrow">Polla del Mundial</p><h1>Leader<span class="accent">boards</span></h1>' +
       (ui.message ? '<p class="form-message" role="alert">' + esc(ui.message) + '</p>' : '') +
       '<section class="card" aria-label="Ligas"><div class="flex">' +
       '<label for="league-select" class="sr-only">Liga activa</label>' +
