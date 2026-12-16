@@ -66,3 +66,21 @@ test('standings: México lidera el grupo A', () => {
   assert.equal(t[0].team, 'Mexico');
   assert.equal(t[0].pts, 9);
 });
+
+test('kickoff: convierte hora local de la sede a un instante UTC', () => {
+  // México–Sudáfrica: 13:00 UTC-6 → 19:00 UTC
+  assert.equal(logic.kickoff(byNum(1)).toISOString(), '2026-06-11T19:00:00.000Z');
+  // Una hora de la noche puede cambiar de día en UTC
+  assert.equal(logic.kickoff({ date: '2026-06-11', time: '20:00 UTC-6' }).toISOString(), '2026-06-12T02:00:00.000Z');
+  assert.equal(logic.kickoff({ date: '2026-07-01', time: '09:30 UTC+5:30' }).toISOString(), '2026-07-01T04:00:00.000Z');
+});
+
+test('kickoff: devuelve null si el formato no se entiende', () => {
+  assert.equal(logic.kickoff({ date: '2026-06-11', time: 'TBD' }), null);
+  assert.equal(logic.kickoff({ date: 'x', time: '13:00 UTC-6' }), null);
+  assert.equal(logic.kickoff({}), null);
+});
+
+test('kickoff: todos los partidos tienen hora válida', () => {
+  assert.ok(matches.every((m) => logic.kickoff(m) instanceof Date));
+});

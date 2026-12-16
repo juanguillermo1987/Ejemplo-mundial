@@ -23,6 +23,19 @@
 
   const roundName = (m) => (m.group ? m.group.replace('Group', 'Grupo') : ROUND_ES[m.round]);
 
+  /**
+   * Instante real del saque inicial. Los datos traen fecha y hora local de la sede
+   * ("2026-06-11" + "13:00 UTC-6"); se convierte a un Date absoluto. null si no se entiende.
+   */
+  function kickoff(m) {
+    const t = /^(\d{1,2}):(\d{2})\s+UTC([+-])(\d{1,2})(?::?(\d{2}))?$/.exec(m.time || '');
+    const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(m.date || '');
+    if (!t || !d) return null;
+    const offsetMin = (t[3] === '-' ? -1 : 1) * (Number(t[4]) * 60 + Number(t[5] || 0));
+    const utc = Date.UTC(+d[1], +d[2] - 1, +d[3], +t[1], +t[2]) - offsetMin * 60000;
+    return new Date(utc);
+  }
+
   /** Marcador a los 90 minutos (el que se usa para la polla). */
   const regularScore = (m) => (m.score && m.score.ft) || null;
 
@@ -83,5 +96,5 @@
     }).sort((a, b) => b.pts - a.pts || b.exact - a.exact || a.name.localeCompare(b.name));
   }
 
-  return { PHASES, roundName, regularScore, finalScore, winner, isScore, isValidPred, points, standings, board };
+  return { PHASES, roundName, kickoff, regularScore, finalScore, winner, isScore, isValidPred, points, standings, board };
 });
